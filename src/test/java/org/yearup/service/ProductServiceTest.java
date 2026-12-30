@@ -10,6 +10,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+import java.util.Optional;
+import static org.mockito.Mockito.verify;
+
 class ProductServiceTest
 {
     @Test
@@ -36,5 +39,34 @@ class ProductServiceTest
         // assert
         assertEquals(2, actual.size());
         assertEquals(List.of(featuredProduct, nonFeaturedProduct), actual);
+    }
+
+    @Test
+    public void update_shouldSave_theCorrectStock()
+    {
+        // arrange
+        ProductRepository productRepository = mock(ProductRepository.class);
+        ProductService productService = new ProductService(productRepository);
+
+        Product existingProduct = new Product();
+        existingProduct.setProductId(1);
+        existingProduct.setStock(25);
+
+        Product updatedProduct = new Product();
+        updatedProduct.setProductId(1);
+        updatedProduct.setStock(50);
+
+        when(productRepository.findById(1))
+                .thenReturn(Optional.of(existingProduct));
+
+        when(productRepository.save(existingProduct))
+                .thenReturn(existingProduct);
+
+        // act
+        Product actual = productService.update(1, updatedProduct);
+
+        // assert
+        assertEquals(50, actual.getStock());
+        verify(productRepository).save(existingProduct);
     }
 }
