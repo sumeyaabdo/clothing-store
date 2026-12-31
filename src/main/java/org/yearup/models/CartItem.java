@@ -17,6 +17,10 @@ public class CartItem
     @Column(name = "product_id")
     private int productId;
 
+    @ManyToOne
+    @JoinColumn(name = "product_id", insertable = false, updatable = false)
+    private Product product;
+
     @Column(name = "quantity")
     private int quantity = 1;
 
@@ -58,5 +62,10 @@ public class CartItem
     public void setQuantity(int quantity)
     {
         this.quantity = quantity;
+    }
+
+    public Product getProduct()
+    {
+        return product;
     }
 }
