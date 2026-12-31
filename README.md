@@ -28,6 +28,14 @@ Clothing Store is an e-commerce REST API developed as part of the Year Up United
 - Update a category as an admin
 - Delete a category as an admin
 
+### Shopping Cart
+
+- Add products to the shopping cart.
+- View cart items and quantities.
+- Increase quantity by adding the same product.
+- Clear the shopping cart.
+- Require authentication to access the shopping cart.
+
 ### Bug Fixes
 
 - Fixed the product search to include both featured and non-featured products.
